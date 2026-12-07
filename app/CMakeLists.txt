@@ -1,0 +1,114 @@
+add_library(App INTERFACE)
+target_include_directories(App INTERFACE .. ../app ../ui ../helper ../driver ../external ../external/printf ../Core/Inc ../Drivers/CMSIS/Device/PY32F071/Include ../Drivers/CMSIS/Include)
+target_link_libraries(App INTERFACE PY32F071_Driver)
+target_compile_definitions(App INTERFACE
+    PRINTF_INCLUDE_CONFIG_H
+    # Feature set of the original CEC build (see the CEC Makefile defaults)
+    ENABLE_AM_FIX
+    ENABLE_AMFIXED_MENU
+    ENABLE_AUDIO_BAR
+    ENABLE_BIG_FREQ
+    ENABLE_CEC_APRS
+    ENABLE_CEC_CAT
+    ENABLE_CEC_CW_DECODE
+    ENABLE_CEC_CWTX
+    ENABLE_CEC_CWTX_EXPERT
+    ENABLE_CEC_FT4_FT8
+    ENABLE_CEC_RTTY
+    ENABLE_CEC_SSTV
+    ENABLE_COPY_CHAN_TO_VFO
+    ENABLE_CUSTOM_MENU_LAYOUT
+    ENABLE_F_CAL_MENU
+    ENABLE_FASTER_CHANNEL_SCAN
+    ENABLE_FLASHLIGHT
+    ENABLE_HAMBAND_TX_CONTROL
+    ENABLE_KEEP_MEM_NAME
+    ENABLE_NO_CODE_SCAN_TIMEOUT
+    ENABLE_RSSI_BAR
+    ENABLE_SCAN_RANGES
+    ENABLE_SQUELCH_MORE_SENSITIVE
+    ENABLE_SSTV_APRS_SIDETOME
+    ENABLE_TX_WHEN_AM
+    ENABLE_UART
+    ENABLE_VOX
+    ENABLE_WIDE_RX
+)
+
+if(CEC_BRINGUP_DIAG)
+    target_compile_definitions(App INTERFACE CEC_BRINGUP_DIAG)
+endif()
+
+target_sources(App INTERFACE
+    ../ceccommon.c
+    ../cecsstv1.c
+    ../cecaprs.c
+    ../ceccat.c
+    ../cecmorse.c
+    ../cecrtty.c
+    ../cecgps.c
+    ../minmea.c
+    ../cectimer.c
+    ../cecspectrum.c
+    ../cecfmradio.c
+    ../cecdigital.c
+    ../cecswuart.c
+    ../cecwsprsend.c
+    ../app/action.c
+    ../app/aircopy.c
+    ../app/app.c
+    ../app/chFrScanner.c
+    ../app/common.c
+    ../app/dtmf.c
+    ../app/flashlight.c
+    ../app/fm.c
+    ../app/generic.c
+    ../app/main.c
+    ../app/menu.c
+    ../app/spectrum.c
+    ../app/scanner.c
+    ../app/uart.c
+    ../am_fix.c
+    ../audio.c
+    ../bitmaps.c
+    ../board.c
+    ../dcs.c
+    ../font.c
+    ../frequencies.c
+    ../functions.c
+    ../helper/battery.c
+    ../helper/boot.c
+    ../misc.c
+    ../radio.c
+    ../scheduler.c
+    ../settings.c
+    ../ui/aircopy.c
+    ../ui/battery.c
+    ../ui/fmradio.c
+    ../ui/helper.c
+    ../ui/inputbox.c
+    ../ui/lock.c
+    ../ui/main.c
+    ../ui/menu.c
+    ../ui/scanner.c
+    ../ui/status.c
+    ../ui/ui.c
+    ../ui/welcome.c
+    ../version.c
+    ../main.c
+    ../driver/backlight.c
+    ../driver/py25q16.c
+    ../driver/gpio.c
+    ../driver/i2c.c
+    ../driver/keyboard.c
+    ../driver/st7565.c
+    ../driver/uart.c
+    ../driver/system.c
+    ../driver/systick.c
+    ../driver/adc.c
+    ../driver/aes.c
+    ../driver/bk4819.c
+    ../driver/crc.c
+    ../driver/eeprom_compat.c
+    ../driver/flash.c
+    ../external/printf/printf.c
+)
